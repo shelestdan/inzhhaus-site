@@ -91,6 +91,11 @@ document.querySelectorAll('.obj__btn').forEach((b) => b.addEventListener('click'
   b.setAttribute('aria-expanded', open);
   b.closest('.obj').classList.toggle('is-open', open);
 }));
+// Вся строка нажимается; раскрытая часть (фото, кнопка заявки) клик не перехватывает
+document.querySelectorAll('.obj').forEach((row) => row.addEventListener('click', (e) => {
+  if (e.target.closest('.obj__btn, .obj__more, a')) return;
+  row.querySelector('.obj__btn')?.click();
+}));
 
 // «Обсудить похожий объект»: подставляет объект в заявку
 document.querySelectorAll('[data-like]').forEach((a) => a.addEventListener('click', () => {

@@ -184,7 +184,8 @@ body { font-synthesis: none; }
 
 /* Раскрытие строки: кнопка-название растянута на всю строку */
 .obj__btn { all: unset; cursor: pointer; }
-.obj__btn::after { content: ""; position: absolute; inset: 0; }
+.js .obj { cursor: pointer; }
+.js .obj__more { cursor: auto; }
 .obj__btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
 .obj { row-gap: 0; }
 .obj__more { grid-column: 2 / -1; }
